@@ -1,0 +1,6 @@
+{
+  "name": "Blog Platform",
+  "description": "A beautiful modern-design full stack blogging application with secure real-time discussion threads, dynamic content tags, and publication liking mechanics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

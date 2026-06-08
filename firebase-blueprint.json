@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The unique identifier of the user matching their Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "The display name of the user." },
+        "photoURL": { "type": "string", "description": "The profile photo URL." },
+        "email": { "type": "string", "description": "The email address of the user." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user was registered." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the user last updated their profile." }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "post": {
+      "title": "Post",
+      "description": "A blog post item",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Unique identifier of the post." },
+        "title": { "type": "string", "description": "The title of the post." },
+        "content": { "type": "string", "description": "The rich text/markdown body of the post." },
+        "authorId": { "type": "string", "description": "UID of the author who created the post." },
+        "authorName": { "type": "string", "description": "The name of the author." },
+        "authorPhoto": { "type": "string", "description": "The photo URL of the author." },
+        "likesCount": { "type": "integer", "description": "Number of users who have liked this post." },
+        "commentsCount": { "type": "integer", "description": "Count of total comments under this post." },
+        "tags": { "type": "array", "description": "Array of tags for categorization." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the post was published." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the post was last modified." }
+      },
+      "required": ["postId", "title", "content", "authorId", "authorName", "createdAt", "updatedAt"]
+    },
+    "comment": {
+      "title": "Comment",
+      "description": "A comment on a blog post",
+      "type": "object",
+      "properties": {
+        "commentId": { "type": "string", "description": "Unique identifier of the comment." },
+        "postId": { "type": "string", "description": "ID of the post this comment belongs to." },
+        "content": { "type": "string", "description": "The text content of the comment." },
+        "authorId": { "type": "string", "description": "UID of the user who commented." },
+        "authorName": { "type": "string", "description": "Name of the user who commented." },
+        "authorPhoto": { "type": "string", "description": "Profile picture of the user who commented." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the comment was made." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the comment was last modified." }
+      },
+      "required": ["commentId", "postId", "content", "authorId", "authorName", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User profiles"
+    },
+    "/posts/{postId}": {
+      "schema": "post",
+      "description": "Blog posts list"
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": "comment",
+      "description": "Comments nested inside each post doc"
+    }
+  }
+}
